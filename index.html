@@ -122,8 +122,11 @@ body {
   .banner .wide { display: none; }
   .banner .tall { display: block; }
 }
-.banner .row { display: block; animation: draw-row .01s steps(1) both; }
-@keyframes draw-row { from { visibility: hidden; } to { visibility: visible; } }
+/* Hidden only while the animation runs; the row's own style (visible) applies afterwards.
+   Never rely on a "to" frame with fill-mode forwards: float rounding can leave progress at
+   0.9999…, which steps(1) maps back to the hidden frame and the row never appears. */
+.banner .row { display: block; animation: draw-row .01s steps(1) backwards; }
+@keyframes draw-row { from { visibility: hidden; } to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .banner .row { animation: none; } }
 
 .prompt-line { white-space: pre-wrap; word-break: break-all; position: relative; }
